@@ -7,6 +7,8 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
+For standardized domains, use established specification, industry and vendor terminology. Cite the relevant edition when meanings differ. A local glossary can explain scope, not redefine an external guarantee. In a read-only or managed assignment, return suggested glossary or ADR changes instead of writing outside the approved scope.
+
 ## File structure
 
 Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:

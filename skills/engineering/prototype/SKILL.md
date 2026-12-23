@@ -1,11 +1,15 @@
 ---
 name: prototype
-description: Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.
+description: Build a throwaway prototype to answer a design question about a state model, UI, protocol, hardware capability or performance hypothesis.
 ---
 
 # Prototype
 
 A prototype is **throwaway code that answers a question**. The question decides the shape.
+
+## Systems experiment
+
+For a protocol, device capability or performance question, use a minimal native harness instead of the UI and logic rules below. State the hypothesis and a result that would disprove it. Use an authorized allocation, independent data checks, a negative control, bounded waits, checked errors and cleanup on failure. Verify the route and separate setup from timing. Preserve the command, revisions, configuration and raw results in an approved location. Report limits; do not promote the probe to production or publish it without approval. Stop here.
 
 ## Pick a branch
 

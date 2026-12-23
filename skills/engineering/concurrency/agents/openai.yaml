@@ -1,0 +1,3 @@
+interface:
+  display_name: "Concurrency"
+  short_description: "Reason about ordering, races, lifetimes and progress"

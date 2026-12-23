@@ -1,0 +1,3 @@
+interface:
+  display_name: "Distributed Correctness"
+  short_description: "Trace cross-rank completion, failures and progress"

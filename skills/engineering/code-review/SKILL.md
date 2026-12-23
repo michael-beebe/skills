@@ -14,6 +14,13 @@ The issue tracker should have been provided to you. If not, tell the user to run
 
 ## Process
 
+If assigned one review by a coordinator, inspect only the supplied revision and role. Use the supplied patch and requirements when tools are restricted. Do not launch nested reviewers, edit files, publish or claim an independent pass you did not perform. Report missing evidence as unverified. Otherwise use the two independent reviews below.
+
+For systems work, include relevant risks in the existing two reviews, not extra reviewers:
+
+- **Standards:** preserve ABI and profiling wrappers, ownership, cleanup and intentional hardware specialization. Require evidence before trading a hot-path switch for indirection. Flag unnecessary catch/rethrow blocks, swallowed failures and deep nesting. For a cleanup review, call the Skill tool with "deslop" in read-only mode when available.
+- **Spec:** trace obligations to the pinned standard as well as the ticket. Check legal interleavings, progress, visibility, atomicity, failure agreement and provider fallbacks where relevant. Distinguish simulated coverage from actual hardware and flag performance claims that compare different paths or completion points.
+
 ### 1. Pin the fixed point
 
 Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
@@ -63,12 +70,14 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 
 - Both diff commands and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
+- The applicable Standards checks from the process section, including the exception and nesting checks. Read-only findings only.
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces."
 
 **Spec sub-agent prompt** should include:
 
 - Both diff commands and the commit list.
 - The path or fetched contents of the spec.
+- The applicable Spec checks from the process section, including any relevant normative citations and evidence limits.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.

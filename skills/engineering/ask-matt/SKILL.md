@@ -12,6 +12,23 @@ Before stating what a skill does or recommending a step be skipped, read that sk
 
 A **flow** is a path through the skills. Most paths run along one **main flow**, and three **on-ramps** merge onto it. Everything else is standalone, or a vocabulary layer that runs underneath.
 
+## Systems, HPC and distributed work
+
+Choose only the relevant checks. Respect repository-specific guidance, the applicable standard and the approved execution policy. Stop on a conflict rather than weakening a guarantee.
+
+| Question | Skill |
+|---|---|
+| What does the standard require? | `/specification-compliance` |
+| Who owns the resource and what must stay binary compatible? | `/systems-programming` |
+| Can these threads or GPU lanes observe a stale value? | `/concurrency` |
+| Can a peer stall or observe incomplete data? | `/distributed-correctness` |
+| Which device or transport did the operation actually use? | `/hardware-validation` |
+| Are these measurements comparable? | `/benchmark-methodology` |
+| Where does time go and did the change help? | `/performance-engineering` |
+| What prevents release? | `/production-readiness` |
+
+When a coordinator owns execution, use its approved task, test boundaries and resource limits. The interactive, self-managed flow below does not grant permission to delegate, publish or merge.
+
 ## The main flow: idea → ship
 
 The route most work travels. You have an idea and want it built.
@@ -45,15 +62,17 @@ A starting situation that generates work, then merges onto the main flow.
 
 - **Bugs and requests piling up** → **`/triage`**. It moves issues through triage roles and produces agent-ready issues, which **`/implement`** later picks up.
 
-  Triage is only for issues **you didn't create**: bug reports, incoming feature requests, anything that arrives raw. Tickets that `/to-tickets` produced are already agent-ready, so **don't triage them**.
+  Triage is for incoming reports. Planned tickets already have a scope, but dependencies, authorization and hardware availability still gate execution.
 
-- **Something's broken** → **`/diagnosing-bugs`**. For the hard ones: the bug that resists a first glance, the intermittent flake, the regression that crept in between two known-good states. It refuses to theorise until it has a **tight feedback loop** (one command that already goes red on *this* bug), then fixes with a regression test. Once the fix is in, run **`/retro`** in the same session to ask what would have prevented the bug; where the real finding is that there's no good seam to lock it down, that's a job for **`/improve-codebase-architecture`**.
+- **Something's broken** → **`/diagnosing-bugs`**. Prefer a tight reproducer. For rare distributed failures, start with a permitted execution or trace and report the limits of the evidence. Use `/retro` for prevention and `/improve-codebase-architecture` for missing test boundaries.
 
 - **A huge, foggy effort: a greenfield project or a huge feature build, too big for one session** → **`/wayfinder`**, the most cognitively demanding flow here. When the way from here to the destination isn't visible yet, it charts a **shared map** of **decision tickets** on the issue tracker and resolves them one at a time, producing **decisions, not deliverables**, until the fog is pushed back and the way is clear. Where **`/grill-with-docs`** sharpens an idea you can hold in one session, wayfinder is for the idea you can't, and it's slower and denser, so save it for exactly that, never a well-scoped feature.
 
   When the map clears, **it hands off, it doesn't build**: merge onto the main flow at **`/to-spec`**, which collapses the map's linked decisions into a buildable plan, then `/to-tickets` and `/implement` as usual. Looping the map straight into `/implement` skips that collapse and throws the linked detail away, so go straight to `/implement` only when the effort turned out genuinely small.
 
 ## Codebase health
+
+- **`/deslop`** simplifies a patch with unnecessary exception handlers, deeply nested branches or redundant checks. Use it for local cleanup, not a redesign. In a review it reports findings without editing.
 
 Not feature work, just upkeep.
 

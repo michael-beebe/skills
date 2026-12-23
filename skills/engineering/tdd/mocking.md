@@ -1,13 +1,15 @@
 # When to Mock
 
-Mock at **system boundaries** only:
+Prefer mocks at **system boundaries**:
 
 - External APIs (payment, email, etc.)
 - Databases (sometimes - prefer test DB)
 - Time/randomness
 - File system (sometimes)
 
-Don't mock:
+For internal protocols, simulate only documented events that the real provider can produce. Exercise delayed, coalesced or failed completions and check visible outcomes. Validate the model against the provider; simulation cannot qualify hardware.
+
+Otherwise don't mock:
 
 - Your own classes/modules
 - Internal collaborators

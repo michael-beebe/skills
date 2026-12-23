@@ -1,0 +1,3 @@
+interface:
+  display_name: "Deslop"
+  short_description: "Simplify error handling and flatten unnecessary nesting"

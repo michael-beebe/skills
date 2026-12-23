@@ -14,7 +14,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[to-spec](./to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker.
 - **[to-tickets](./to-tickets/SKILL.md)**: Break any plan, spec, or conversation into a set of tracer-bullet tickets, each declaring its blocking edges, whether as text in a local file or as native blocking links on a real tracker.
 - **[implement](./implement/SKILL.md)**: Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
-- **[implement-spec](./implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
+- **[implement-spec](./implement-spec/SKILL.md)**: Follow a coordinator's task graph or run an explicitly authorized integration workflow.
 - **[wayfinder](./wayfinder/SKILL.md)**: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on the issue tracker, resolved one at a time until the way to the destination is clear.
 - **[retro](./retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
@@ -22,7 +22,17 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 
 Model- or user-reachable (rich trigger phrasing so the model can reach for them).
 
-- **[prototype](./prototype/SKILL.md)**: Build a throwaway prototype to answer a design question: a single shareable HTML file for state/logic, or several toggleable UI variations.
+- **[deslop](./deslop/SKILL.md)**: Simplify exception handling, flatten nesting and remove redundant code without changing behavior.
+- **[systems-programming](./systems-programming/SKILL.md)**: Check resource ownership, ABI stability and critical-path costs.
+- **[concurrency](./concurrency/SKILL.md)**: Trace memory ordering, lifetimes and progress across threads or devices.
+- **[distributed-correctness](./distributed-correctness/SKILL.md)**: Check remote completion, rank agreement, failure and replay.
+- **[specification-compliance](./specification-compliance/SKILL.md)**: Trace requirements to implementation and independent evidence.
+- **[performance-engineering](./performance-engineering/SKILL.md)**: Isolate a bottleneck and verify a change against controls.
+- **[benchmark-methodology](./benchmark-methodology/SKILL.md)**: Design comparable and reproducible performance experiments.
+- **[hardware-validation](./hardware-validation/SKILL.md)**: Verify actual hardware paths and fallback behavior.
+- **[production-readiness](./production-readiness/SKILL.md)**: Review release blockers, compatibility and workarounds.
+
+- **[prototype](./prototype/SKILL.md)**: Answer a design question with a logic demo, UI variants or a checked native experiment.
 
 - **[diagnosing-bugs](./diagnosing-bugs/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
 - **[research](./research/SKILL.md)**: Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.

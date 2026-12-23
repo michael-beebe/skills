@@ -2,7 +2,7 @@
 
 `diagnosing-bugs` runs a six-phase diagnosis on a hard bug or a performance regression: build a repro, minimise it, rank hypotheses, instrument, fix with a regression test, clean up.
 
-It will not let the agent form a theory until a **tight** feedback loop exists: one named command, already run once, that goes red on *this* bug and green when it is fixed. Given a bug report, a coding agent by default reads code and guesses. This skill blocks that. If no red-capable command exists, there is no Phase 2. That single gate is what the skill is for. Once the loop exists, everything after it (bisection, hypothesis-testing, instrumentation) is mechanical.
+Prefer a **tight** feedback loop: one command that fails on this bug. Rare distributed failures can instead start with a legal counterexample, correlated traces or a matched statistical comparison. A failure in three of ten thousand runs is useful evidence. A trace alone does not establish a root cause.
 
 ## When to reach for it
 
@@ -21,7 +21,7 @@ Reach for it on the hard ones: a bug you can't solve at first look, an intermitt
 | Asking what would have prevented the bug, once it is fixed | [retro](https://aihero.dev/skills-retro), run in the same session |
 | No good seam exists to lock the bug down | [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture), which you start yourself |
 
-## The tight loop is the skill
+## The tight loop for reproducible failures
 
 Phase 1 gets the most effort because it is the only hard phase. The skill lists ways to build the loop, roughly in order of preference:
 
@@ -40,7 +40,7 @@ Phase 1 gets the most effort because it is the only hard phase. The skill lists 
 
 When the agent cannot build one, the skill tells it to stop and say so, list what it tried, and ask you for [environment](https://www.aihero.dev/ai-coding-dictionary/environment) access, a captured artifact, or permission to add temporary instrumentation. It must not go on to form hypotheses anyway.
 
-## The gates between phases
+## The gates between phases for reproducible failures
 
 The phases are gates, not a checklist. The agent cannot enter a phase until a specific condition is true.
 

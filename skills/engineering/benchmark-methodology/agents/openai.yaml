@@ -1,0 +1,3 @@
+interface:
+  display_name: "Benchmark Methodology"
+  short_description: "Design comparable, reproducible performance experiments"

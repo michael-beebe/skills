@@ -1,0 +1,3 @@
+interface:
+  display_name: "Performance Engineering"
+  short_description: "Find measured bottlenecks and verify optimizations"

@@ -15,6 +15,15 @@ This skill has you show commands, outputs and captured artifacts. **Redact every
 
 If the redacted output is not enough to diagnose the bug, say so and ask the user.
 
+## Rare failures and hardware-dependent work
+
+For a distributed hang, a rare race or a scarce allocation, use this path **instead of** the fast-reproducer gates in phases 1 and 2. Do not manufacture a high failure rate or demand a new allocation to start analysis.
+
+1. Preserve the exact build, launch, topology, inputs, participants, traces and failure counts. Distinguish a timeout from an expected failure. Bound each attempt and the total run budget.
+2. Build a legal event sequence or a statistical comparison against a matched control. Identify required ordering, missing progress and the first observable divergence. Call the Skill tool with "distributed-correctness" for multi-process failures or "concurrency" for shared-memory races when available.
+3. A specification counterexample can establish a defect without reproducing it on hardware. A trace can support a hypothesis without proving it. Label the evidence accordingly. If neither supports a falsifiable prediction, report what is missing.
+4. Continue with phases 3 to 6 using that evidence. Preserve scheduling constraints when minimizing. Avoid breakpoints, barriers, logging or competing jobs that change the behavior. Verify with controlled schedules or paired trials, report failures per attempt before and after, and state what remains untested. Zero observed failures does not prove absence.
+
 ## Phase 1: Build a feedback loop
 
 **This is the skill.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug (one that goes red on _this_ bug), you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you don't have one, no amount of staring at code will save you.
@@ -109,7 +118,7 @@ Tool preference:
 
 **Tag every debug log** with a unique prefix, e.g. `[DEBUG-a4f2]`. Cleanup at the end becomes a single grep. Untagged logs survive; tagged logs die.
 
-**Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
+**Perf branch.** Establish a baseline before changing code. For systems performance call the Skill tool with "performance-engineering" when available. Compare equivalent completion points and validated routes, not just call duration.
 
 ## Phase 5: Fix + regression test
 

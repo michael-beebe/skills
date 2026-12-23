@@ -1,0 +1,3 @@
+interface:
+  display_name: "Hardware Validation"
+  short_description: "Verify actual device routes and fallback behavior"

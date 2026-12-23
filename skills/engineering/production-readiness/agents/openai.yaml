@@ -1,0 +1,3 @@
+interface:
+  display_name: "Production Readiness"
+  short_description: "Assess release blockers and necessary fallbacks"

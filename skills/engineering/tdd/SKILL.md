@@ -11,15 +11,15 @@ When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and
 
 ## What a good test is
 
-Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it doesn't care about internal structure.
+Prefer tests through public interfaces. A good test reads like a specification. Internal protocol invariants also count as behavior when they cannot reliably be exercised from outside.
 
 See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for mocking guidelines.
 
 ## Seams: where tests go
 
-A **seam** is the public boundary you test at: the interface where you observe behavior without reaching inside. Tests live at seams, never against internals.
+A **seam** is the boundary at which a test controls inputs and observes behavior. Keep complementary unit, protocol, integration and conformance tests when they catch different failures. For example, delay a provider acknowledgment and verify that a completed send alone cannot release a waiter. Do not assert incidental helper calls.
 
-**Test only at pre-agreed seams.** Before writing any test, write down the seams under test and confirm them with the user. No test is written at an unconfirmed seam. You can't test everything, so agreeing the seams up front is how testing effort lands on the critical paths and complex logic instead of every edge case.
+**Test only at pre-agreed seams.** An approved ticket or repository test plan can establish these in advance. Otherwise confirm them interactively or report the missing decision when unattended. If a coordinator runs tests, supply the exact regression command and expected failure. Never report a red or green run without its result.
 
 Ask: "What's the public interface, and which seams should we test?" Give each proposed seam a one-line note on what it catches and what it misses.
 

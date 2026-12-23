@@ -2,7 +2,7 @@
 
 `prototype` writes **throwaway code that answers a question**: does this state model feel right, or what should this screen look like. The question comes first and decides what you build. A prototype that answers the wrong question is wasted, however good it looks.
 
-Throwaway is a constraint on how the code is *written*, not a promise to destroy it. No tests, no error handling beyond what makes it run, no abstractions, no persistence, because none of that helps you learn the one thing you're trying to learn. Two things survive. The answer goes into the real code, and the prototype goes onto a branch out of main as evidence for the answer.
+For a protocol or device question, use a bounded native experiment with data checks, cleanup, a negative control and reproducible evidence. A plausible timing from an unchecked transfer proves nothing. The lightweight UI and logic guidance below is for design exploration, not hardware qualification.
 
 ## When to reach for it
 

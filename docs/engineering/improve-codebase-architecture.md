@@ -6,6 +6,8 @@ It never changes the code. The whole run produces a conversation and one HTML fi
 
 Two filters stop the report from becoming generic cleanup advice. First, every candidate must pass the **deletion test**: if you removed this module, would its complexity move behind a smaller interface, or spread across the callers? Only the first case gets a card. Second, unless you point it at a specific area, it reads recent commit history first and focuses the scan on paths that change often. A deepening in code that nobody touches is a refactor that never pays back.
 
+For systems code, the deletion test includes binary consumers, profiling hooks, ownership and host/device boundaries. A thin wrapper with a concrete obligation is not automatically waste. Hot-path proposals need a measurement plan.
+
 ## When to reach for it
 
 You invoke this by typing `/improve-codebase-architecture`; the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) will not reach for it on its own.
